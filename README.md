@@ -36,31 +36,36 @@ Generates a high-level summary suitable for management, outlining the total sens
 To ensure transparency, here is a simplified breakdown of the core backend algorithms functioning within DataMask Pro:
 
 ### 1. Auto-Detection Engine (Heuristic Regex Matching)
-Location: detect.R
-How it works: When a user clicks Auto-Detect Sensitive Columns, the application scans both the column names and a sample of the data. It uses Regular Expressions (Regex) - which are advanced text-matching patterns - to look for recognizable shapes. For example, if it sees text formatted as xxx-xxx-xxxx, it flags it as a potential Phone Number. If it sees an at-symbol formatting, it flags it as an Email. 
+**Location:** detect.R
+
+**How it works:** When a user clicks Auto-Detect Sensitive Columns, the application scans both the column names and a sample of the data. It uses Regular Expressions (Regex) - which are advanced text-matching patterns - to look for recognizable shapes. For example, if it sees text formatted as xxx-xxx-xxxx, it flags it as a potential Phone Number. If it sees an at-symbol formatting, it flags it as an Email. 
 
 ### 2. Adaptive Rule Suggestions
-Location: innovation.R
-How it works: Once sensitive columns are classified, the system uses a heuristic mapping dictionary to suggest the industry-standard masking technique. If a column is identified as a Credit Card, the algorithm automatically recommends Partial Masking (showing only the last 4 digits). If it identifies First Name, it recommends Pseudonymization (swapping real names for fake, structurally identical names).
+**Location:** innovation.R
+
+**How it works:** Once sensitive columns are classified, the system uses a heuristic mapping dictionary to suggest the industry-standard masking technique. If a column is identified as a Credit Card, the algorithm automatically recommends Partial Masking (showing only the last 4 digits). If it identifies First Name, it recommends Pseudonymization (swapping real names for fake, structurally identical names).
 
 ### 3. Privacy Risk Scoring Algorithm
-Location: risk_score.R
-How it works: This algorithm calculates a vulnerability score from 0 to 100.
+**Location:** risk_score.R
+
+**How it works:** This algorithm calculates a vulnerability score from 0 to 100.
 - Direct Identifiers (like Social Security Numbers or Emails) are assigned the highest risk weights.
 - Indirect Identifiers (like Zip Codes or Genders) receive moderate weights.
 - The algorithm also factors in uniqueness. If a column has highly unique values (meaning a person could easily be singled out), the risk score increases. 
 The Masking Effectiveness Score is calculated by evaluating how strongly the chosen masking technique degrades this uniqueness and hides the original text.
 
 ### 4. Masking Engine (Cryptography and Obfuscation)
-Location: masking.R
-How it works: Depending on the chosen rule, the backend routes the data through different algorithms:
+**Location:** masking.R
+
+**How it works:** Depending on the chosen rule, the backend routes the data through different algorithms:
 - Redaction: A simple string substitution algorithm that replaces all characters with asterisks (***).
 - Hashing: Uses SHA-256 (Secure Hash Algorithm). It takes the data and runs it through a complex mathematical formula that turns it into an irreversible string of letters and numbers.
 - Tokenization/Pseudonymization: Uses predefined lookup tables and randomization seeds to replace real data with fake, functional equivalents (e.g., swapping John for Alex) while preserving the data's format for downstream analytics.
 
 ### 5. Regulatory Compliance Mapping
-Location: server.R and UI Definitions
-How it works: This uses a rule-evaluation matrix. It checks three parameters: the column type, the specific regulation, and the masking technique applied. If the algorithm sees that a Credit Card column is left unmasked, it triggers a Violation state for PCI-DSS. If it sees that a Patient ID column is successfully Hashed or Redacted, it cross-references HIPAA Safe Harbor rules and updates the status to Covered.
+**Location:** server.R and UI Definitions
+
+**How it works:** This uses a rule-evaluation matrix. It checks three parameters: the column type, the specific regulation, and the masking technique applied. If the algorithm sees that a Credit Card column is left unmasked, it triggers a Violation state for PCI-DSS. If it sees that a Patient ID column is successfully Hashed or Redacted, it cross-references HIPAA Safe Harbor rules and updates the status to Covered.
 
 ## Installation and Execution
 1. Ensure R is installed on your environment.
